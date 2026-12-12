@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Job Mailer</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <header class="hdr">
+    <div class="logo">✉</div>
+    <div>
+      <h1>Job Mailer</h1>
+      <p>A separate email to every company</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <div class="card-h">
+        <h2>Recipients</h2>
+        <span id="count" class="chip">0</span>
+        <span class="grow"></span>
+        <button id="removeSent" class="link hidden" type="button">Remove sent</button>
+        <button id="clearAll" class="link muted" type="button">Clear</button>
+      </div>
+      <div id="rows"></div>
+      <button id="addRow" class="link add" type="button">+ Add another email</button>
+    </section>
+
+    <section class="card">
+      <div class="card-h">
+        <h2>Send from</h2>
+        <span class="grow"></span>
+        <button id="refreshAcc" class="icon-btn" type="button" title="Find signed-in Gmail accounts">↻</button>
+      </div>
+      <select id="account" class="field"></select>
+      <p id="accHint" class="hint"></p>
+    </section>
+
+    <section class="card">
+      <div class="card-h"><h2>Options</h2></div>
+      <label class="check">
+        <input type="checkbox" id="autoSend"><span class="box"></span>
+        <span>Send automatically</span>
+      </label>
+      <p class="hint indent">Off = each email waits in its own tab for you to send</p>
+      <label class="check">
+        <input type="checkbox" id="closeTabs"><span class="box"></span>
+        <span>Close each tab after it's sent</span>
+      </label>
+      <div id="delayRow" class="delay">
+        <span>Wait between emails</span>
+        <span class="grow"></span>
+        <input type="number" id="delay" class="field num" min="30" max="600" step="5">
+        <span class="unit">sec</span>
+      </div>
+    </section>
+
+    <section class="card setup">
+      <div class="setup-row">
+        <div class="setup-txt">
+          <div class="setup-label">Message</div>
+          <div id="msgSummary" class="setup-val"></div>
+        </div>
+        <button id="editMsg" class="soft" type="button">Edit</button>
+      </div>
+      <div class="sep"></div>
+      <div class="setup-row">
+        <div class="setup-txt">
+          <div class="setup-label">CV</div>
+          <div id="cvSummary" class="setup-val"></div>
+        </div>
+        <button id="editCv" class="soft" type="button">Edit</button>
+      </div>
+    </section>
+
+    <div id="progress" class="progress hidden">
+      <div class="ptext"><span id="pLabel"></span><span id="pTime"></span></div>
+      <div class="bar"><div id="pFill"></div></div>
+    </div>
+
+    <button id="start" class="primary" type="button">Start</button>
+    <p id="status" class="status" role="status"></p>
+  </main>
+
+  <!-- Message editor -->
+  <div id="msgSheet" class="overlay hidden">
+    <div class="sheet">
+      <h3>Message</h3>
+      <label class="fl" for="subjectIn">Subject</label>
+      <input id="subjectIn" class="field" type="text" placeholder="e.g. Application – Senior Frontend Developer">
+      <label class="fl" for="bodyIn">Body</label>
+      <textarea id="bodyIn" class="field" rows="12" placeholder="Hello,&#10;&#10;Please find my CV attached…"></textarea>
+      <div class="actions">
+        <button class="soft" data-close type="button">Cancel</button>
+        <button id="saveMsg" class="primary sm" type="button">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CV editor -->
+  <div id="cvSheet" class="overlay hidden">
+    <div class="sheet">
+      <h3>CV</h3>
+      <p class="hint">Saved only inside this browser. Up to 20 MB in total.</p>
+      <div id="cvList"></div>
+      <label id="drop" class="drop">
+        <input type="file" id="cvIn" accept=".pdf,.doc,.docx" multiple hidden>
+        <span>Choose file…</span>
+        <small>or drop it here</small>
+      </label>
+      <p id="cvErr" class="err"></p>
+      <div class="actions">
+        <button class="soft" data-close type="button">Cancel</button>
+        <button id="saveCv" class="primary sm" type="button">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Review before sending -->
+  <div id="reviewSheet" class="overlay hidden">
+    <div class="sheet">
+      <h3 id="reviewTitle">Ready to send?</h3>
+      <div id="reviewRows" class="review"></div>
+      <label id="resendRow" class="check resend hidden">
+        <input type="checkbox" id="resendIn"><span class="box"></span>
+        <span id="resendText"></span>
+      </label>
+      <div class="actions">
+        <button class="soft" data-close type="button">Cancel</button>
+        <button id="reviewGo" class="primary sm" type="button">Send</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="sidepanel.js"></script>
+</body>
+</html>
