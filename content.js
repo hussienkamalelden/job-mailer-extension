@@ -157,7 +157,7 @@
         180000,
         700
       );
-      if (!done) throw new Error("The CV upload didn't finish.");
+      if (!done) throw new Error("The attachment upload didn't finish.");
       await sleep(1000);
     }
     if (msg.watchManualSend) watchForUserSend(root);

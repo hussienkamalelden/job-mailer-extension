@@ -68,7 +68,7 @@
       <div class="sep"></div>
       <div class="setup-row">
         <div class="setup-txt">
-          <div class="setup-label">CV</div>
+          <div class="setup-label">CV / Attachments <span class="opt">optional</span></div>
           <div id="cvSummary" class="setup-val"></div>
         </div>
         <button id="editCv" class="soft" type="button">Edit</button>
@@ -82,6 +82,12 @@
 
     <button id="start" class="primary" type="button">Start</button>
     <p id="status" class="status" role="status"></p>
+
+    <footer class="foot">
+      <a href="https://github.com/hussienkamalelden/job-mailer-extension" target="_blank" rel="noopener noreferrer">★ Open source on GitHub</a>
+      <span>·</span>
+      <a href="https://github.com/hussienkamalelden/job-mailer-extension/issues" target="_blank" rel="noopener noreferrer">Report a problem</a>
+    </footer>
   </main>
 
   <!-- Message editor -->
@@ -99,14 +105,14 @@
     </div>
   </div>
 
-  <!-- CV editor -->
+  <!-- Attachments editor -->
   <div id="cvSheet" class="overlay hidden">
     <div class="sheet">
-      <h3>CV</h3>
-      <p class="hint">Saved only inside this browser. Up to 20 MB in total.</p>
+      <h3>CV / Attachments</h3>
+      <p class="hint">Optional. Your CV or any other files to attach (PDF, Word, text or images). Saved only inside this browser, up to 20 MB in total.</p>
       <div id="cvList"></div>
       <label id="drop" class="drop">
-        <input type="file" id="cvIn" accept=".pdf,.doc,.docx" multiple hidden>
+        <input type="file" id="cvIn" accept=".pdf,.doc,.docx,.odt,.rtf,.txt,.png,.jpg,.jpeg" multiple hidden>
         <span>Choose file…</span>
         <small>or drop it here</small>
       </label>

@@ -196,7 +196,6 @@ async function startRun(windowId, resend) {
     if (!list.length) throw new Error("Add at least one email.");
     if (!s.subject.trim()) throw new Error("Set up your message first.");
     const files = await loadFiles();
-    if (!files.length) throw new Error("Add your CV first.");
 
     // Don't email the same company twice unless asked to.
     const prev = await readRun();
@@ -263,7 +262,7 @@ async function runQueue(s, files, windowId) {
       let sendAttempted = false;
       try {
         tabId = await openCompose(email, s, windowId);
-        await update((r) => { r.items[i].tabId = tabId; r.items[i].detail = "Attaching CV…"; });
+        await update((r) => { r.items[i].tabId = tabId; r.items[i].detail = files.length ? "Attaching files…" : "Preparing…"; });
 
         const prep = await tabMessage(tabId, {
           type: "prepare",

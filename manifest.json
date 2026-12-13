@@ -1,9 +1,10 @@
 {
   "manifest_version": 3,
   "name": "Job Mailer",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Send your CV to many companies from Gmail: a separate email for each address. Everything stays in your browser.",
   "minimum_chrome_version": "120",
+  "homepage_url": "https://github.com/hussienkamalelden/job-mailer-extension",
   "permissions": ["storage", "sidePanel", "alarms", "unlimitedStorage"],
   "host_permissions": ["https://mail.google.com/*"],
   "background": {

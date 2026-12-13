@@ -284,7 +284,7 @@ function renderOptions() {
   $("closeTabs").disabled = locked;
 }
 
-// Setup (message + CV)
+// Setup (message + attachments)
 function renderSetup() {
   const ms = $("msgSummary");
   if (settings.subject.trim()) {
@@ -302,9 +302,9 @@ function renderSetup() {
     cs.className = "setup-val ok";
     $("editCv").textContent = "Edit";
   } else {
-    cs.textContent = "Not set up yet";
-    cs.className = "setup-val missing";
-    $("editCv").textContent = "Set up";
+    cs.textContent = "No files attached";
+    cs.className = "setup-val";
+    $("editCv").textContent = "Add";
   }
   $("editMsg").disabled = isRunning();
   $("editCv").disabled = isRunning();
@@ -352,8 +352,8 @@ function addPendingFiles(list) {
   if (!pendingFiles) pendingFiles = [];
   $("cvErr").textContent = "";
   for (const f of list) {
-    if (!/\.(pdf|doc|docx)$/i.test(f.name)) {
-      $("cvErr").textContent = `"${f.name}" isn't a PDF or Word file.`;
+    if (!/\.(pdf|doc|docx|odt|rtf|txt|png|jpg|jpeg)$/i.test(f.name)) {
+      $("cvErr").textContent = `"${f.name}" can't be attached. Use PDF, Word, text or image files.`;
       continue;
     }
     pendingFiles = pendingFiles.filter((p) => p.name !== f.name);
@@ -446,7 +446,6 @@ async function onStart() {
   const list = uniqueRecipients();
   if (!list.length) return setStatus("Add at least one email.", "err");
   if (!settings.subject.trim()) { setStatus("Set up your message first.", "err"); return openMsgSheet(); }
-  if (!cvMeta.length) { setStatus("Add your CV first.", "err"); return openCvSheet(); }
 
   const already = list.filter((e) => ["sent", "ready"].includes(statusFor(e)?.status));
   if (settings.autoSend || already.length) openReview(list, already);
@@ -460,7 +459,7 @@ function uniqueRecipients() {
     .filter((r) => isValidEmail(r) && !seen.has(r.toLowerCase()) && seen.add(r.toLowerCase()));
 }
 
-// Final check before sending: who, from which account, what subject, which CV.
+// Final check before sending: who, from which account, what subject, which files.
 function openReview(list, already) {
   const auto = settings.autoSend;
   $("reviewTitle").textContent = auto ? "Ready to send?" : "Some emails were already sent";
@@ -468,7 +467,7 @@ function openReview(list, already) {
     ["To", `${list.length} ${list.length === 1 ? "company" : "companies"}, one email each`],
     ["From", accounts[settings.account] || "Default Gmail account"],
     ["Subject", settings.subject],
-    ["CV", cvMeta.map((f) => f.name).join(", ")],
+    ["Files", cvMeta.length ? cvMeta.map((f) => f.name).join(", ") : "No attachments"],
   ];
   if (auto) rows.push(["Pause", `${settings.delaySec} seconds between emails`]);
   const box = $("reviewRows");
@@ -588,13 +587,12 @@ function bindStatic() {
   $("saveCv").addEventListener("click", async () => {
     const total = pendingFiles.reduce((s, f) => s + f.size, 0);
     if (total > MAX_TOTAL_BYTES) return;
-    if (!pendingFiles.length) { $("cvErr").textContent = "Choose your CV file."; return; }
     await saveFiles(pendingFiles.map(({ name, type, size, blob }) => ({ name, type, size, blob })));
     cvMeta = pendingFiles.map(({ name, size }) => ({ name, size }));
     await chrome.storage.local.set({ cvMeta });
     renderSetup();
     closeSheets();
-    setStatus("CV saved.", "ok");
+    setStatus(cvMeta.length ? "Attachments saved." : "Attachments removed.", "ok");
   });
 
   document.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", closeSheets));
